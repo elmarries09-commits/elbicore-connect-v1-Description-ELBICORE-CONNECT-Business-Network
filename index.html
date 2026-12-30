@@ -1,0 +1,404 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ELBICORE CONNECT</title>
+<style>
+:root {
+  --green:#a5ff00;
+  --bg:#080b08;
+  --panel:#121812;
+  --line:#293329;
+  --muted:#a0aaa0;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
+header{padding:20px;background:#111811;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:21px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--green)}
+.tag{font-size:10px;color:var(--muted);margin-top:5px}
+main{max-width:1100px;margin:auto;padding:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:19px;margin-bottom:16px}
+h2{font-size:20px;margin-top:0}
+h3{font-size:16px}
+p,.muted{color:var(--muted);font-size:13px}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 14px;background:#080e08;border:1px solid var(--line);border-radius:7px;color:white;font-size:14px}
+label{font-size:12px;color:var(--muted)}
+button{background:var(--green);color:#101510;border:0;border-radius:7px;padding:12px 16px;font-weight:bold;cursor:pointer;margin:3px}
+button.secondary{background:#293329;color:white}
+button.danger{background:#923b3b;color:white}
+button:disabled{opacity:.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:#0a110a;border:1px solid var(--line);border-radius:9px;padding:17px}
+.stat strong{display:block;color:var(--green);font-size:27px;margin-top:10px}
+.nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:16px}
+.nav button{background:#263026;color:white}
+.nav button.active{background:var(--green);color:#101510}
+.hidden{display:none!important}
+.item{padding:14px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.badge{color:var(--green);font-size:12px}
+#message{display:none;padding:12px;border-radius:7px;margin-bottom:14px}
+#message.error{display:block;background:#482323}
+#message.success{display:block;background:#19351b}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <div class="logo"><span>ELBI</span>CORE CONNECT</div>
+  <div class="tag">ONE NETWORK. INFINITE POSSIBILITIES.</div>
+ </div>
+ <div id="account" class="muted">Founder Portal</div>
+</header>
+
+<main>
+ <div id="message"></div>
+
+ <section id="login" class="panel" style="max-width:430px;margin:45px auto">
+  <h2>Founder Login</h2>
+  <p>ELBICORE CONNECT administration portal</p>
+  <form id="loginForm">
+   <label>Email address</label>
+   <input id="email" type="email" required autocomplete="username">
+   <label>Password</label>
+   <input id="password" type="password" required autocomplete="current-password">
+   <button style="width:100%" type="submit">SECURE LOGIN</button>
+  </form>
+  <p>Authorised administrators only.</p>
+ </section>
+
+ <section id="application" class="hidden">
+  <div class="panel">
+   <h2>Administration Dashboard</h2>
+   <p>Founder Control Centre | ELBICORE CONNECT V1</p>
+   <button class="secondary" id="logout">LOG OUT</button>
+  </div>
+
+  <nav class="nav">
+   <button class="active" data-tab="dashboard">Dashboard</button>
+   <button data-tab="register">Register Member</button>
+   <button data-tab="pending">Applications</button>
+   <button data-tab="directory">Directory</button>
+  </nav>
+
+  <section id="dashboard" class="tab">
+   <div class="grid">
+    <div class="stat">Total Members<strong id="total">0</strong></div>
+    <div class="stat">Pending<strong id="pendingCount">0</strong></div>
+    <div class="stat">Active<strong id="activeCount">0</strong></div>
+    <div class="stat">Enquiries<strong id="enquiryCount">0</strong></div>
+   </div>
+   <div class="panel" style="margin-top:16px">
+    <h3>Welcome to ELBICORE CONNECT</h3>
+    <p>Manage your founding members, review applications and grow your business network.</p>
+    <button onclick="showTab('register')">REGISTER A MEMBER</button>
+    <button class="secondary" onclick="showTab('pending')">REVIEW APPLICATIONS</button>
+   </div>
+  </section>
+
+  <section id="register" class="tab hidden">
+   <div class="panel">
+    <h2>Register Founding Member</h2>
+    <p>All new registrations enter the pending approval queue.</p>
+    <form id="memberForm">
+     <label>Full name *</label>
+     <input name="full_name" required>
+     <label>Business category *</label>
+     <select name="member_type" required>
+      <option value="">Choose category</option>
+      <option>Contractors & Builders</option>
+      <option>Plant & Equipment Hire</option>
+      <option>Property Owners & Landlords</option>
+      <option>Suppliers & Hardware Stores</option>
+      <option>Transport & Logistics</option>
+      <option>General Business Services</option>
+     </select>
+     <label>Business name</label>
+     <input name="business_name">
+     <label>Contact person</label>
+     <input name="contact_person">
+     <label>Email</label>
+     <input name="email" type="email">
+     <label>Phone</label>
+     <input name="phone">
+     <label>Town / Location</label>
+     <input name="location" value="Secunda">
+     <label>Province</label>
+     <input name="province" value="Mpumalanga">
+     <label>Operating area</label>
+     <input name="operating_area">
+     <label>Business description</label>
+     <textarea name="business_description" rows="3"></textarea>
+     <label>Services offered</label>
+     <textarea name="services_offer" rows="3"></textarea>
+     <label>Website</label>
+     <input name="website" type="url">
+     <button type="submit">SUBMIT REGISTRATION</button>
+    </form>
+   </div>
+  </section>
+
+  <section id="pending" class="tab hidden">
+   <div class="panel">
+    <h2>Membership Applications</h2>
+    <div id="applicationsList">Loading...</div>
+   </div>
+  </section>
+
+  <section id="directory" class="tab hidden">
+   <div class="panel">
+    <h2>Public Business Directory</h2>
+    <p>Approved businesses only.</p>
+    <div id="directoryList">Loading...</div>
+   </div>
+  </section>
+ </section>
+</main>
+
+<footer>ELBICORE GROUP | ONE NETWORK. INFINITE POSSIBILITIES.</footer>
+
+<script type="module">
+import { createClient } from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = 'https://tjtfjtyxvvtojkyuuzyo.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_7JNlBOrzBRrAuimImJcD4g_AT3niL7r';
+
+const db = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const $ = id => document.getElementById(id);
+
+function escapeHTML(value) {
+ return String(value ?? '').replace(/[&<>"']/g, c => ({
+  '&':'&amp;','<':'&lt;','>':'&gt;',
+  '"':'&quot;',"'":'&#39;'
+ })[c]);
+}
+
+function message(text,type='success') {
+ $('message').textContent=text;
+ $('message').className=type;
+ $('message').style.display='block';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+window.showTab = async function(name) {
+ document.querySelectorAll('.tab').forEach(x=>x.classList.add('hidden'));
+ $(name).classList.remove('hidden');
+ document.querySelectorAll('.nav button').forEach(b=>{
+  b.classList.toggle('active',b.dataset.tab===name);
+ });
+ if(name==='dashboard') await loadStats();
+ if(name==='pending') await loadApplications();
+ if(name==='directory') await loadDirectory();
+};
+
+document.querySelectorAll('.nav button').forEach(b=>{
+ b.addEventListener('click',()=>showTab(b.dataset.tab));
+});
+
+async function checkAdmin() {
+ const {data:{user},error} = await db.auth.getUser();
+ if(error || !user) return false;
+
+ const {data,error:adminError} = await db
+  .from('admin_users')
+  .select('full_name,role,is_active')
+  .eq('user_id',user.id)
+  .maybeSingle();
+
+ if(adminError || !data || !data.is_active) {
+  await db.auth.signOut();
+  message('This account is not authorised for ELBICORE administration.','error');
+  return false;
+ }
+
+ $('account').textContent=data.full_name+' | '+data.role;
+ return true;
+}
+
+async function enterPortal() {
+ const allowed=await checkAdmin();
+ if(!allowed) return;
+ $('login').classList.add('hidden');
+ $('application').classList.remove('hidden');
+ await loadStats();
+}
+
+$('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const button=e.submitter;
+ button.disabled=true;
+ button.textContent='SIGNING IN...';
+
+ const {error}=await db.auth.signInWithPassword({
+  email:$('email').value.trim(),
+  password:$('password').value
+ });
+
+ if(error) {
+  message(error.message,'error');
+  button.disabled=false;
+  button.textContent='SECURE LOGIN';
+  return;
+ }
+
+ await enterPortal();
+ button.disabled=false;
+ button.textContent='SECURE LOGIN';
+});
+
+$('logout').addEventListener('click',async()=>{
+ await db.auth.signOut();
+ $('application').classList.add('hidden');
+ $('login').classList.remove('hidden');
+ $('account').textContent='Founder Portal';
+});
+
+async function loadStats() {
+ const [all,pending,active,enquiries]=await Promise.all([
+  db.from('members').select('id',{count:'exact',head:true}),
+  db.from('members').select('id',{count:'exact',head:true}).eq('status','pending'),
+  db.from('members').select('id',{count:'exact',head:true}).eq('status','active'),
+  db.from('enquiries').select('id',{count:'exact',head:true})
+ ]);
+
+ $('total').textContent=all.count ?? '—';
+ $('pendingCount').textContent=pending.count ?? '—';
+ $('activeCount').textContent=active.count ?? '—';
+ $('enquiryCount').textContent=enquiries.count ?? '—';
+
+ if(all.error || pending.error || active.error || enquiries.error) {
+  message('Some dashboard statistics could not be loaded. Check database permissions.','error');
+ }
+}
+
+$('memberForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const form=e.currentTarget;
+ const values=Object.fromEntries(new FormData(form).entries());
+ const button=form.querySelector('button[type=submit]');
+ button.disabled=true;
+ button.textContent='REGISTERING...';
+
+ const {data,error}=await db.rpc('admin_register_member',{
+  p_full_name:values.full_name,
+  p_member_type:values.member_type,
+  p_business_name:values.business_name,
+  p_contact_person:values.contact_person,
+  p_email:values.email,
+  p_phone:values.phone,
+  p_location:values.location,
+  p_province:values.province,
+  p_operating_area:values.operating_area,
+  p_business_description:values.business_description,
+  p_services_offer:values.services_offer,
+  p_website:values.website
+ });
+
+ button.disabled=false;
+ button.textContent='SUBMIT REGISTRATION';
+
+ if(error) {
+  message('Registration failed: '+error.message,'error');
+  return;
+ }
+
+ form.reset();
+ message('Member registered successfully. Pending approval. Reference: '+data);
+ await loadStats();
+});
+
+async function loadApplications() {
+ $('applicationsList').textContent='Loading applications...';
+
+ const {data,error}=await db.from('members')
+  .select('id,full_name,business_name,member_type,email,phone,location,status')
+  .eq('status','pending')
+  .order('registration_date',{ascending:false});
+
+ if(error) {
+  $('applicationsList').textContent='Unable to load applications: '+error.message;
+  return;
+ }
+
+ if(!data.length) {
+  $('applicationsList').textContent='No pending applications.';
+  return;
+ }
+
+ $('applicationsList').innerHTML=data.map(m=>`
+  <div class="item">
+   <strong>${escapeHTML(m.business_name || m.full_name)}</strong>
+   <p>${escapeHTML(m.member_type)} | ${escapeHTML(m.location)}</p>
+   <p>${escapeHTML(m.full_name)} | ${escapeHTML(m.email)}</p>
+   <button onclick="changeStatus('${m.id}','active')">APPROVE</button>
+   <button class="danger" onclick="changeStatus('${m.id}','rejected')">REJECT</button>
+  </div>
+ `).join('');
+}
+
+window.changeStatus=async function(id,status) {
+ if(!confirm('Confirm changing this application to '+status+'?')) return;
+
+ const {error}=await db.rpc('admin_update_member_status',{
+  p_member_id:id,
+  p_new_status:status
+ });
+
+ if(error) {
+  message('Status update failed: '+error.message,'error');
+  return;
+ }
+
+ message('Membership status updated.');
+ await loadApplications();
+ await loadStats();
+};
+
+async function loadDirectory() {
+ $('directoryList').textContent='Loading directory...';
+
+ const {data,error}=await db
+  .from('elbicore_public_directory')
+  .select('*')
+  .order('business_name');
+
+ if(error) {
+  $('directoryList').textContent='Directory unavailable: '+error.message;
+  return;
+ }
+
+ if(!data.length) {
+  $('directoryList').textContent='No approved businesses listed yet.';
+  return;
+ }
+
+ $('directoryList').innerHTML=data.map(m=>`
+  <div class="item">
+   <strong>${escapeHTML(m.business_name)}</strong>
+   <div class="badge">${escapeHTML(m.member_code)}</div>
+   <p>${escapeHTML(m.member_type)} | ${escapeHTML(m.operating_area)}</p>
+   <p>${escapeHTML(m.business_description)}</p>
+   <p>${escapeHTML(m.services_offered)}</p>
+   ${m.website ? `<a href="${escapeHTML(m.website)}" target="_blank" rel="noopener noreferrer">Visit website</a>`:''}
+  </div>
+ `).join('');
+}
+
+db.auth.onAuthStateChange((event,session)=>{
+ if(event==='SIGNED_OUT') {
+  $('application').classList.add('hidden');
+  $('login').classList.remove('hidden');
+ }
+});
+
+const {data:{session}}=await db.auth.getSession();
+if(session) await enterPortal();
+</script>
+</body>
+</html>
