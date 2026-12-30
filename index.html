@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELBICORE CONNECT | One Network. Infinite Possibilities.</title>
+<style>
+:root {
+  --green:#39ff14;
+  --dark:#080b09;
+  --panel:#111713;
+  --muted:#a3afa5;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--dark);color:white;
+  font-family:Arial,sans-serif;line-height:1.6
+}
+header{
+  padding:18px 6%;display:flex;justify-content:space-between;
+  align-items:center;border-bottom:1px solid #243326;
+  position:sticky;top:0;background:#080b09f5;z-index:5
+}
+.logo{font-size:21px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--green)}
+nav a{color:white;text-decoration:none;margin-left:20px;font-size:13px}
+nav a:hover{color:var(--green)}
+.hero{
+  padding:85px 7% 75px;
+  background:radial-gradient(ellipse at 75% 30%,#16351b 0%,#080b09 60%);
+  text-align:center
+}
+.tag{color:var(--green);letter-spacing:4px;font-size:12px;font-weight:bold}
+h1{font-size:clamp(36px,7vw,68px);line-height:1.08;margin:18px 0}
+h1 span{color:var(--green)}
+.hero p{color:#c1cbc3;max-width:650px;margin:18px auto}
+.btn{
+  display:inline-block;background:var(--green);color:#071006;
+  padding:13px 22px;border-radius:5px;text-decoration:none;
+  font-weight:bold;margin:10px 5px
+}
+.btn.secondary{background:transparent;color:var(--green);border:1px solid var(--green)}
+section{padding:55px 7%}
+.section-title{text-align:center;margin-bottom:28px}
+.section-title h2{font-size:30px;margin-bottom:5px}
+.section-title p{color:var(--muted);margin-top:0}
+.features{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:17px
+}
+.card{
+  background:var(--panel);border:1px solid #26382a;
+  border-radius:10px;padding:22px
+}
+.card h3{color:var(--green);margin-top:0}
+.card p{color:#b9c4ba;font-size:14px}
+.search-area{max-width:850px;margin:auto}
+input,select{
+  width:100%;padding:14px;margin:7px 0;background:#111713;
+  border:1px solid #344538;color:white;border-radius:6px;font-size:15px
+}
+.directory-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:15px;margin-top:22px
+}
+.business{background:var(--panel);border:1px solid #2b3c2e;border-radius:9px;padding:18px}
+.business h3{color:var(--green);margin:5px 0}
+.business small{color:#9dab9e}
+.business p{font-size:14px;color:#c3ccc4}
+.status{color:var(--green);font-size:11px;letter-spacing:1px}
+.empty{text-align:center;color:var(--muted);padding:25px}
+footer{
+  padding:30px 7%;border-top:1px solid #263326;
+  color:#9dab9e;text-align:center;font-size:13px
+}
+footer a{color:var(--green);text-decoration:none}
+@media(max-width:650px){
+ header{align-items:flex-start;gap:10px;flex-direction:column}
+ nav a{margin:0 14px 0 0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">ELBI<span>CORE</span> CONNECT</div>
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#directory">DIRECTORY</a>
+    <a href="#join">JOIN</a>
+    <a href="admin.html">FOUNDER LOGIN</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="tag">ELBICORE GROUP PRESENTS</div>
+  <h1>ONE NETWORK.<br><span>INFINITE POSSIBILITIES.</span></h1>
+  <p>
+    Connecting businesses, contractors, suppliers, property owners,
+    equipment providers and service professionals through one growing
+    business network.
+  </p>
+  <a class="btn" href="#directory">EXPLORE BUSINESSES</a>
+  <a class="btn secondary" href="#join">BECOME A MEMBER</a>
+</section>
+
+<section>
+  <div class="section-title">
+    <h2>CONNECT. COLLABORATE. GROW.</h2>
+    <p>A stronger business network starts with the right connections.</p>
+  </div>
+  <div class="features">
+    <div class="card">
+      <h3>Business Connections</h3>
+      <p>Discover businesses and potential partners across different industries.</p>
+    </div>
+    <div class="card">
+      <h3>Find Services</h3>
+      <p>Explore service providers, contractors, equipment and suppliers.</p>
+    </div>
+    <div class="card">
+      <h3>Grow Together</h3>
+      <p>Build relationships and create new business opportunities.</p>
+    </div>
+    <div class="card">
+      <h3>One Network</h3>
+      <p>Bring different industries together in one connected platform.</p>
+    </div>
+  </div>
+</section>
+
+<section id="directory">
+  <div class="section-title">
+    <h2>BUSINESS DIRECTORY</h2>
+    <p>Discover businesses registered with ELBICORE CONNECT.</p>
+  </div>
+
+  <div class="search-area">
+    <input id="search" type="search" placeholder="Search business name, service or area..." />
+    <select id="category">
+      <option value="">All business categories</option>
+    </select>
+    <div id="results" class="directory-grid">
+      <div class="empty">Loading business directory...</div>
+    </div>
+  </div>
+</section>
+
+<section id="join">
+  <div class="section-title">
+    <h2>YOUR BUSINESS. OUR NETWORK.</h2>
+    <p>Become part of the ELBICORE CONNECT founding network.</p>
+  </div>
+  <div class="card" style="max-width:700px;margin:auto;text-align:center">
+    <h3>Founding Member Pilot</h3>
+    <p>
+      We are building our founding business network, starting in
+      Secunda, Mpumalanga and surrounding areas.
+      Founding pilot membership is free during the pilot phase.
+    </p>
+    <p>Interested businesses can contact the ELBICORE team to enquire about joining.</p>
+    <a class="btn" href="mailto:info@elbicore.co.za?subject=ELBICORE%20CONNECT%20Membership%20Enquiry">
+      ENQUIRE ABOUT MEMBERSHIP
+    </a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <strong>ELBICORE CONNECT</strong><br>
+  One Network. Infinite Possibilities.<br>
+  <p>Part of ELBICORE GROUP</p>
+  <a href="admin.html">Founder Portal</a>
+  <p>© 2026 ELBICORE GROUP. All rights reserved.</p>
+</footer>
+
+<script type="module">
+import { createClient } from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = 'https://tjtfjtyxvvtojkyuuzyo.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_7JNlBOrzBRrAuimImJcD4g_AT3niL7r';
+
+const db = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const results = document.getElementById('results');
+const search = document.getElementById('search');
+const category = document.getElementById('category');
+
+let businesses = [];
+
+function safe(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;',
+    '"':'&quot;', "'":'&#39;'
+  })[char]);
+}
+
+function render() {
+  const term = search.value.trim().toLowerCase();
+  const selected = category.value;
+
+  const filtered = businesses.filter(b => {
+    const text = [
+      b.business_name, b.member_type, b.province,
+      b.operating_area, b.business_description, b.services_offered
+    ].join(' ').toLowerCase();
+
+    return text.includes(term) &&
+      (!selected || b.member_type === selected);
+  });
+
+  if (!filtered.length) {
+    results.innerHTML = '<div class="empty">No matching businesses found.</div>';
+    return;
+  }
+
+  results.innerHTML = filtered.map(b => `
+    <article class="business">
+      <div class="status">ACTIVE MEMBER</div>
+      <h3>${safe(b.business_name)}</h3>
+      <small>${safe(b.member_code)} · ${safe(b.member_type)}</small>
+      <p><strong>Area:</strong> ${safe(b.operating_area || b.province || 'Not listed')}</p>
+      <p>${safe(b.business_description || '')}</p>
+      <p><strong>Services:</strong> ${safe(b.services_offered || 'Not listed')}</p>
+      ${b.website ? `<p><a style="color:#39ff14" href="${safe(b.website)}" target="_blank" rel="noopener noreferrer">Visit website</a></p>` : ''}
+    </article>
+  `).join('');
+}
+
+async function loadDirectory() {
+  results.innerHTML = '<div class="empty">Loading business directory...</div>';
+
+  const { data, error } = await db
+    .from('elbicore_public_directory')
+    .select('*')
+    .order('business_name');
+
+  if (error) {
+    console.error(error);
+    results.innerHTML =
+      '<div class="empty">The directory is temporarily unavailable. Please try again later.</div>';
+    return;
+  }
+
+  businesses = data || [];
+
+  const categories = [...new Set(
+    businesses.map(b => b.member_type).filter(Boolean)
+  )].sort();
+
+  category.innerHTML =
+    '<option value="">All business categories</option>' +
+    categories.map(c =>
+      `<option value="${safe(c)}">${safe(c)}</option>`
+    ).join('');
+
+  render();
+}
+
+search.addEventListener('input', render);
+category.addEventListener('change', render);
+
+loadDirectory();
+</script>
+</body>
+</html>
